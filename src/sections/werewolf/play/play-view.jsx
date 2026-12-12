@@ -126,18 +126,27 @@ export function PlayView() {
     goTo(step + 1);
   };
 
-  const handleNewGame = () => {
-    setGame(null);
+  /**
+   * mode : 'redeal' (mêmes joueurs et rôles, cartes redistribuées)
+   *        'edit'   (retour au récapitulatif)
+   *        'reset'  (tout recommencer)
+   */
+  const handleNewGame = (mode = 'edit') => {
     setShowErrors(false);
     setDirection(-1);
-    // on garde les joueurs et les rôles : retour au récapitulatif
-    update({ step: 3 });
+    if (mode === 'redeal') {
+      setGame(dealGame(setup));
+      return;
+    }
+    setGame(null);
+    if (mode === 'reset') setSetup(createDefaultSetup());
+    else update({ step: 3 });
   };
 
   if (game) {
     // 1. chaque joueur découvre sa carte, 2. le meneur dirige la partie
     if (game.phase === 'reveal' || game.phase === 'done') {
-      return <RevealView game={game} onChange={setGame} />;
+      return <RevealView game={game} onChange={setGame} onNewGame={handleNewGame} />;
     }
     return <NarratorView game={game} onChange={setGame} onNewGame={handleNewGame} />;
   }

@@ -18,6 +18,7 @@ import { startGame } from 'src/data/narrator';
 import { avatarColor } from 'src/data/storage';
 import { TEAMS, getRoleBySlug } from 'src/data/roles';
 
+import { NewGameButton } from './new-game-button';
 import { PageTitle } from '../components/page-title';
 import { useIsDark } from '../components/use-is-dark';
 import { RoleInfoSheet } from '../components/role-info-sheet';
@@ -35,17 +36,19 @@ const startPulse = keyframes`
 
 // ----------------------------------------------------------------------
 
-export function RevealView({ game, onChange }) {
+export function RevealView({ game, onChange, onNewGame }) {
   if (game.phase === 'done') {
-    return <DoneScreen game={game} onStart={() => onChange(startGame(game))} />;
+    return (
+      <DoneScreen game={game} onStart={() => onChange(startGame(game))} onNewGame={onNewGame} />
+    );
   }
 
-  return <RevealScreen game={game} onChange={onChange} />;
+  return <RevealScreen game={game} onChange={onChange} onNewGame={onNewGame} />;
 }
 
 // ----------------------------------------------------------------------
 
-function RevealScreen({ game, onChange }) {
+function RevealScreen({ game, onChange, onNewGame }) {
   const isDark = useIsDark();
   const [revealed, setRevealed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -80,9 +83,12 @@ function RevealScreen({ game, onChange }) {
           <Typography variant="overline" sx={{ color: 'text.secondary' }}>
             Distribution des rôles
           </Typography>
-          <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-            Joueur {index + 1} / {total}
-          </Typography>
+          <Stack direction="row" alignItems="center" spacing={1}>
+            <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+              Joueur {index + 1} / {total}
+            </Typography>
+            <NewGameButton variant="icon" onNewGame={onNewGame} />
+          </Stack>
         </Stack>
         <Stack direction="row" spacing={0.5}>
           {game.players.map((p, i) => (
@@ -361,7 +367,7 @@ function FlipCard({ role, revealed, onTap }) {
 
 // ----------------------------------------------------------------------
 
-function DoneScreen({ game, onStart }) {
+function DoneScreen({ game, onStart, onNewGame }) {
   return (
     <Container maxWidth="sm" sx={{ pt: 2 }}>
       <PageTitle
@@ -425,6 +431,10 @@ function DoneScreen({ game, onStart }) {
           </Stack>
         ))}
       </Box>
+
+      <Stack alignItems="center" sx={{ mt: 3 }}>
+        <NewGameButton onNewGame={onNewGame} />
+      </Stack>
 
       <ActionBar>
         <HomeButton />

@@ -6,7 +6,6 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import ReplayRoundedIcon from '@mui/icons-material/ReplayRounded';
 import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
 
 import { WINNERS, withIndex, aliveCount } from 'src/data/narrator';
@@ -15,8 +14,9 @@ import { PlayerLine } from './shared';
 import { DayScreen } from './day-screen';
 import { DawnScreen } from './dawn-screen';
 import { NightScreen } from './night-screen';
+import { NewGameButton } from '../new-game-button';
+import { ActionBar, HomeButton } from '../action-bar';
 import { JournalList, NarratorBoard } from './narrator-board';
-import { ActionBar, HomeButton, goldButton } from '../action-bar';
 import { useIsDark, glassStyle } from '../../components/use-is-dark';
 
 // ----------------------------------------------------------------------
@@ -74,6 +74,7 @@ export function NarratorView({ game, onChange, onNewGame }) {
         >
           Tableau
         </Button>
+        {game.phase !== 'over' && <NewGameButton variant="icon" onNewGame={onNewGame} />}
       </Stack>
 
       <AnimatePresence mode="wait">
@@ -164,16 +165,7 @@ function OverScreen({ game, onNewGame }) {
 
       <ActionBar>
         <HomeButton />
-        <Button
-          fullWidth
-          size="large"
-          variant="contained"
-          startIcon={<ReplayRoundedIcon />}
-          onClick={onNewGame}
-          sx={goldButton}
-        >
-          Nouvelle partie
-        </Button>
+        <NewGameButton variant="main" inProgress={false} onNewGame={onNewGame} />
       </ActionBar>
     </Stack>
   );
