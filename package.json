@@ -21,7 +21,7 @@
     "re:build-npm": "npm run clean && npm install && npm run build"
   },
   "engines": {
-    "node": "20.x"
+    "node": ">=22"
   },
   "packageManager": "yarn@1.22.22",
   "dependencies": {
