@@ -11,6 +11,9 @@ export default defineConfig({
   plugins: [
     react(),
     checker({
+      // ESLint uniquement en dev (npm run dev) : il ne doit pas bloquer le build de production
+      // (il plantait sur Vercel). Le lint reste disponible via `npm run lint`.
+      enableBuild: false,
       eslint: {
         useFlatConfig: true,
         lintCommand: 'eslint "./src/**/*.{js,jsx,ts,tsx}"',
